@@ -16,25 +16,42 @@ const DEFAULT_IRREGULAR: Record<string, string> = {
   man: "men",
   woman: "women",
   category: "categories",
-  // ... more
+  // These endings are ambiguous in reverse (e.g. leaves vs. moves).
+  calf: "calves",
+  half: "halves",
+  knife: "knives",
+  leaf: "leaves",
+  life: "lives",
+  loaf: "loaves",
+  self: "selves",
+  shelf: "shelves",
+  thief: "thieves",
+  wife: "wives",
+  wolf: "wolves",
+  echo: "echoes",
+  hero: "heroes",
+  potato: "potatoes",
+  tomato: "tomatoes",
+  bus: "buses",
+  gas: "gases",
+  status: "statuses",
+  cookie: "cookies",
+  movie: "movies",
+  pie: "pies",
+  tie: "ties",
 };
 
 const UNCOUNTABLE = new Set(["fish", "deer", "sheep", "species", "series", "aircraft", "moose", "rice", "money"]);
 
 const SINGULAR_SUFFIXES: Array<[RegExp, string]> = [
-  [/(s|sh|ch|x|z)es$/i, "$1"],
-  [/([^f])ves$/i, "$1f"],
-  [/([lrf])ves$/i, "$1fe"],
-  [/oes$/i, ""],
-  [/ies$/i, "y"],
-  [/ses$/i, "s"],
+  [/(ss|sh|ch|x|z)es$/i, "$1"],
+  [/([^aeiou])ies$/i, "$1y"],
   [/s$/i, ""],
 ];
 
 const PLURAL_SUFFIXES: Array<[RegExp, string]> = [
   [/(s|sh|ch|x|z)$/i, "$1es"],
-  [/(ff|f)$/i, "$1ves"],
-  [/y$/i, "ies"],
+  [/([^aeiou])y$/i, "$1ies"],
   [/is$/i, "es"],
   [/us$/i, "i"],
 ];
@@ -71,7 +88,7 @@ export class Pluralizer {
     if (irr) return this.matchCase(word, irr);
 
     for (const [re, repl] of SINGULAR_SUFFIXES) {
-      if (re.test(word)) return word.replace(re, repl.length ? repl : "");
+      if (re.test(word)) return word.replace(re, word === word.toUpperCase() ? repl.toUpperCase() : repl);
     }
     return word;
   }
